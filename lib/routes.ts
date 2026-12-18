@@ -1,0 +1,28 @@
+export const ROUTES = {
+  home: "/",
+  games: "/games",
+  gameDetail: (slug: string) => `/games/${slug}`,
+  backlog: "/backlog",
+  about: "/tentang",
+  login: "/login",
+  register: "/register",
+  dashboard: {
+    root: "/dashboard",
+    games: "/dashboard/games",
+    genres: "/dashboard/genres",
+    publishers: "/dashboard/publishers",
+    reviews: "/dashboard/reviews",
+  },
+  api: {
+    games: "/api/v1/games",
+    gameById: (id: string) => `/api/v1/games/${id}`,
+    genres: "/api/v1/genres",
+    genreById: (id: string) => `/api/v1/genres/${id}`,
+    publishers: "/api/v1/publishers",
+    publisherById: (id: string) => `/api/v1/publishers/${id}`,
+    backlogs: "/api/v1/backlogs",
+    backlogById: (id: string) => `/api/v1/backlogs/${id}`,
+    reviews: "/api/v1/reviews",
+    reviewById: (id: string) => `/api/v1/reviews/${id}`,
+  },
+} as const;

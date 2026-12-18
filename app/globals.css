@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #121210;
+  --bg-surface: #1b1a17;
+  --bg-elevated: #24231f;
+  --ink-primary: #f2efe9;
+  --ink-secondary: #b5b0a4;
+  --ink-muted: #7e796e;
+  --line-subtle: rgba(242, 239, 233, 0.09);
+  --line-strong: rgba(242, 239, 233, 0.18);
+  --accent: #d95d39;
+  --accent-hover: #e56f4d;
+  --accent-soft: rgba(217, 93, 57, 0.14);
+  --status-done: #4e9f6e;
+  --status-playing: #d99b38;
+  --status-queue: #8d887c;
+  --danger: #d64545;
+  --nav-h: 68px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line-subtle);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-status-done: var(--status-done);
+  --color-status-playing: var(--status-playing);
+  --color-status-queue: var(--status-queue);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-jakarta);
+  --font-serif: var(--font-fraunces);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+@keyframes subtleRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-entrance {
+  animation: subtleRise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-entrance-delay {
+  animation: subtleRise 480ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
 }

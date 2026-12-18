@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540">
+  <rect width="980" height="540" fill="#121210"/>
+  <style>
+    .box { fill: #1b1a17; stroke: #3b3933; stroke-width: 1.5; rx: 10; }
+    .head { fill: #24231f; }
+    .title { fill: #f2efe9; font-family: monospace; font-size: 14px; font-weight: bold; }
+    .accent { fill: #d95d39; font-family: monospace; font-size: 11px; }
+    .field { fill: #b5b0a4; font-family: monospace; font-size: 12px; }
+    .line { stroke: #d95d39; stroke-width: 1.6; fill: none; }
+    .label { fill: #f2efe9; font-family: sans-serif; font-size: 11px; }
+  </style>
+
+  <!-- Publisher -->
+  <rect x="40" y="40" width="220" height="150" class="box"/>
+  <text x="56" y="68" class="title">Publisher</text>
+  <text x="56" y="94" class="field">PK id : String (cuid)</text>
+  <text x="56" y="114" class="field">   name : String</text>
+  <text x="56" y="134" class="field">UQ slug : String</text>
+  <text x="56" y="154" class="field">   country : String</text>
+  <text x="56" y="174" class="field">   foundedYear : Int?</text>
+
+  <!-- Game -->
+  <rect x="370" y="40" width="250" height="210" class="box"/>
+  <text x="386" y="68" class="title">Game</text>
+  <text x="386" y="94" class="field">PK id : String (cuid)</text>
+  <text x="386" y="114" class="field">   title : String</text>
+  <text x="386" y="134" class="field">UQ slug : String</text>
+  <text x="386" y="154" class="field">   releaseYear : Int</text>
+  <text x="386" y="174" class="field">   developer : String</text>
+  <text x="386" y="194" class="field">   cheapSharkQuery : String?</text>
+  <text x="386" y="214" class="field">FK publisherId : String</text>
+
+  <!-- Genre -->
+  <rect x="730" y="40" width="210" height="130" class="box"/>
+  <text x="746" y="68" class="title">Genre</text>
+  <text x="746" y="94" class="field">PK id : String (cuid)</text>
+  <text x="746" y="114" class="field">   name : String</text>
+  <text x="746" y="134" class="field">UQ slug : String</text>
+  <text x="746" y="154" class="accent">M:N via _GameGenres</text>
+
+  <!-- User -->
+  <rect x="40" y="320" width="220" height="170" class="box"/>
+  <text x="56" y="348" class="title">User (Better Auth)</text>
+  <text x="56" y="374" class="field">PK id : String</text>
+  <text x="56" y="394" class="field">   name : String</text>
+  <text x="56" y="414" class="field">UQ email : String</text>
+  <text x="56" y="434" class="accent">   role : admin | user</text>
+  <text x="56" y="454" class="field">   + Session / Account</text>
+
+  <!-- Backlog -->
+  <rect x="370" y="320" width="250" height="180" class="box"/>
+  <text x="386" y="348" class="title">Backlog</text>
+  <text x="386" y="374" class="field">PK id : String (cuid)</text>
+  <text x="386" y="394" class="field">FK userId : String</text>
+  <text x="386" y="414" class="field">FK gameId : String</text>
+  <text x="386" y="434" class="field">   wishlisted : Boolean</text>
+  <text x="386" y="454" class="accent">   status : PlayStatus</text>
+  <text x="386" y="474" class="field">   hoursPlayed : Int</text>
+
+  <!-- Review -->
+  <rect x="730" y="320" width="210" height="170" class="box"/>
+  <text x="746" y="348" class="title">Review</text>
+  <text x="746" y="374" class="field">PK id : String (cuid)</text>
+  <text x="746" y="394" class="field">FK userId : String</text>
+  <text x="746" y="414" class="field">FK gameId : String</text>
+  <text x="746" y="434" class="accent">   rating : Int (1..5)</text>
+  <text x="746" y="454" class="field">   title, content : String</text>
+
+  <!-- Relations -->
+  <path d="M 260 115 L 370 115" class="line"/>
+  <text x="290" y="106" class="label">1 : N</text>
+
+  <path d="M 620 115 L 730 115" class="line"/>
+  <text x="655" y="106" class="label">M : N</text>
+
+  <path d="M 260 400 L 370 400" class="line"/>
+  <text x="290" y="392" class="label">1 : N</text>
+
+  <path d="M 465 250 L 465 320" class="line"/>
+  <text x="475" y="290" class="label">1 : N</text>
+
+  <path d="M 560 250 L 780 320" class="line"/>
+  <text x="670" y="276" class="label">1 : N</text>
+
+  <path d="M 260 450 L 260 515 L 835 515 L 835 490" class="line"/>
+  <text x="530" y="510" class="label">User 1 : N Review</text>
+</svg>

@@ -1,0 +1,138 @@
+{
+  "info": {
+    "name": "GameVault REST API v1 (PW2026)",
+    "description": "Koleksi pengujian endpoint REST API GameVault mencakup skenario sukses (200, 201) dan skenario gagal (400, 401/403, 404).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "gameId",
+      "value": "elden-ring"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Games Resource",
+      "item": [
+        {
+          "name": "GET Daftar Game + Pencarian (?cari=elden)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/games?cari=elden&limit=10"
+          }
+        },
+        {
+          "name": "GET Detail Game (200 OK)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/games/{{gameId}}"
+          }
+        },
+        {
+          "name": "GET Detail Game Tidak Ada (404 Not Found)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/games/id-tidak-terdaftar-999"
+          }
+        },
+        {
+          "name": "POST Tambah Game Tanpa Login (401 Unauthorized)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Test Game\"}"
+            },
+            "url": "{{baseUrl}}/api/v1/games"
+          }
+        },
+        {
+          "name": "POST Tambah Game Input Tidak Valid (400 Bad Request - Admin Session)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"A\",\"description\":\"pendek\",\"releaseYear\":1900,\"genreIds\":[]}"
+            },
+            "url": "{{baseUrl}}/api/v1/games"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Genres & Publishers Resource",
+      "item": [
+        {
+          "name": "GET Daftar Genre (?cari=rpg)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/genres?cari=rpg"
+          }
+        },
+        {
+          "name": "GET Daftar Publisher",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/publishers"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Backlogs & Reviews Resource",
+      "item": [
+        {
+          "name": "GET Daftar Ulasan (?cari=elden)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/reviews?cari=elden"
+          }
+        },
+        {
+          "name": "POST Ulasan Tanpa Login (401 Unauthorized)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"gameId\":\"123\",\"rating\":5,\"title\":\"Bagus\",\"content\":\"Sangat seru dimainkan.\"}"
+            },
+            "url": "{{baseUrl}}/api/v1/reviews"
+          }
+        },
+        {
+          "name": "GET Backlog Tanpa Login (401 Unauthorized)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/backlogs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Service Health Checks",
+      "item": [
+        {
+          "name": "GET Liveness Probe (/health/live)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health/live"
+          }
+        },
+        {
+          "name": "GET Readiness Probe (/health/ready)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health/ready"
+          }
+        }
+      ]
+    }
+  ]
+}

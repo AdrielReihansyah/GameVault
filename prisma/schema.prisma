@@ -1,0 +1,177 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ==========================================
+// Better Auth Core Models + Role Extension
+// ==========================================
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  role          String    @default("user") // "user" | "admin"
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  sessions      Session[]
+  accounts      Account[]
+  backlogs      Backlog[]
+  reviews       Review[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@map("account")
+}
+
+model Verification {
+  id         String    @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime? @default(now())
+  updatedAt  DateTime? @updatedAt
+
+  @@map("verification")
+}
+
+// ==========================================
+// GameVault Application Domain Models (5)
+// ==========================================
+
+enum PlayStatus {
+  BELUM_DIMAINKAN
+  SEDANG_DIMAINKAN
+  TAMAT
+}
+
+model Publisher {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  country     String
+  foundedYear Int?
+  website     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  games       Game[]
+
+  @@map("publisher")
+}
+
+model Genre {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  games     Game[]   @relation("GameGenres")
+
+  @@map("genre")
+}
+
+model Game {
+  id            String     @id @default(cuid())
+  title         String
+  slug          String     @unique
+  description   String
+  coverUrl      String
+  releaseYear   Int
+  developer     String
+  platforms     String     @default("PC, PS5, Xbox Series X")
+  cheapSharkQuery String?
+  featured      Boolean    @default(false)
+
+  publisherId   String
+  publisher     Publisher  @relation(fields: [publisherId], references: [id], onDelete: Restrict)
+  genres        Genre[]    @relation("GameGenres")
+
+  backlogs      Backlog[]
+  reviews       Review[]
+
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  @@index([publisherId])
+  @@index([releaseYear])
+  @@map("game")
+}
+
+model Backlog {
+  id         String     @id @default(cuid())
+  userId     String
+  gameId     String
+  wishlisted Boolean    @default(true)
+  status     PlayStatus @default(BELUM_DIMAINKAN)
+  hoursPlayed Int       @default(0)
+  notes      String?
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game       Game       @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, gameId])
+  @@index([userId])
+  @@index([gameId])
+  @@map("backlog")
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  userId    String
+  gameId    String
+  rating    Int      // 1..5
+  title     String
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, gameId])
+  @@index([gameId])
+  @@map("review")
+}
