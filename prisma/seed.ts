@@ -1,8 +1,7 @@
-import { PrismaClient, PlayStatus } from "@prisma/client";
+import { PlayStatus } from "@prisma/client";
+import { prisma } from "../lib/prisma";
 import { auth } from "../lib/auth";
 import { INITIAL_GAMES, INITIAL_GENRES, INITIAL_PUBLISHERS } from "../lib/seed-data";
-
-const prisma = new PrismaClient();
 
 async function ensureDemoUser(name: string, email: string, password: string, role: "admin" | "user") {
   const existing = await prisma.user.findUnique({ where: { email } });

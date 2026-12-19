@@ -44,7 +44,14 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         });
 
         if (res.error) {
-          setError("Email atau kata sandi tidak cocok.");
+          if (res.error.status === 503 || (res.error.status && res.error.status >= 500)) {
+            setError(
+              res.error.message ||
+                "Database belum terhubung (.env / DATABASE_URL belum dikonfigurasi)."
+            );
+          } else {
+            setError("Email atau kata sandi tidak cocok.");
+          }
           setLoading(false);
           return;
         }
