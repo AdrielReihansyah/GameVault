@@ -30,7 +30,7 @@ export function AdminGamesManager({ games, genres, publishers }: AdminGamesManag
     genres[0] ? [genres[0].id] : []
   );
   const [coverUrl, setCoverUrl] = useState(
-    "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg"
+    "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/library_hero.jpg"
   );
   const [platforms, setPlatforms] = useState("PC, PS5, Xbox Series X");
   const [cheapSharkQuery, setCheapSharkQuery] = useState("");
@@ -62,7 +62,9 @@ export function AdminGamesManager({ games, genres, publishers }: AdminGamesManag
     setReleaseYear(new Date().getFullYear());
     setPublisherId(publishers[0]?.id ?? "");
     setSelectedGenres(genres[0] ? [genres[0].id] : []);
-    setCoverUrl("https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg");
+    setCoverUrl(
+      "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/library_hero.jpg"
+    );
     setPlatforms("PC, PS5, Xbox Series X");
     setCheapSharkQuery("");
     setFeatured(false);
